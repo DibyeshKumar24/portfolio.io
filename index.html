@@ -1,298 +1,160 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-
-    <title>DS Web Studio | Web Developer</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DS Web Studio | Web Developer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--text:#12142b;--muted:#5b6080;--line:#e1e5f0;--accent:#3b33e0;--accent2:#14b88e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1226;--surface:#171b36;--text:#eef0ff;--muted:#9ba1c9;--line:#262b4f;--accent:#7b74ff;--accent2:#35d6a8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1226;--surface:#171b36;--text:#eef0ff;--muted:#9ba1c9;--line:#262b4f;--accent:#7b74ff;--accent2:#35d6a8;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box;margin:0}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none}
+.blob.one{width:46vmax;height:46vmax;background:var(--accent);top:-15vmax;left:-12vmax;animation:drift1 18s ease-in-out infinite alternate}
+.blob.two{width:40vmax;height:40vmax;background:var(--accent2);bottom:-14vmax;right:-10vmax;animation:drift2 22s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(18vmax,12vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-16vmax,-10vmax) scale(1.2)}}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:"Space Grotesk",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{max-width:1100px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:700;font-size:1.2rem}.logo b{color:var(--accent)}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav ul a{color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s}
+nav ul a:hover,nav ul a.on{color:var(--accent)}
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;background:var(--accent);color:#fff;font-weight:500;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px -8px var(--accent)}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);box-shadow:none}
+section{max-width:1100px;margin:auto;padding:96px 24px}
+#home{min-height:88vh;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hi{color:var(--muted);font-size:1.1rem}
+h1{font-size:clamp(4.5rem,13vw,9rem);line-height:.95;font-weight:700;letter-spacing:-.04em;background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200% center}}
+.role{font:500 clamp(1.3rem,3vw,1.8rem)/1.3 "Space Grotesk",sans-serif;margin:14px 0 18px;min-height:2.4rem}
+.cursor{display:inline-block;width:3px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);max-width:52ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 24px}
+.social{display:flex;gap:18px}.social a{color:var(--muted);font-size:.95rem;border-bottom:1.5px solid var(--line);transition:.2s}.social a:hover{color:var(--accent);border-color:var(--accent)}
+.win{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -30px rgba(40,30,160,.35);overflow:hidden;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.bar i:first-child{background:#ff6b6b}.bar i:nth-child(2){background:#ffc046}.bar i:nth-child(3){background:var(--accent2)}
+.body{padding:20px;display:grid;gap:12px}
+.ln{height:12px;border-radius:6px;background:var(--line);width:0;animation:draw 1.2s ease forwards}
+.ln.a{background:var(--accent);height:18px;animation-delay:.3s;--w:55%}.ln.b{animation-delay:.7s;--w:92%}.ln.c{animation-delay:1s;--w:78%}.ln.d{animation-delay:1.3s;--w:86%}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.blocks div{height:70px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:0;animation:pop .6s ease forwards}
+.blocks div:nth-child(2){animation-delay:1.9s;filter:hue-rotate(40deg)}.blocks div:nth-child(1){animation-delay:1.7s}.blocks div:nth-child(3){animation-delay:2.1s;filter:hue-rotate(-40deg)}
+@keyframes draw{to{width:var(--w)}}
+@keyframes pop{from{transform:scale(.7)}to{opacity:1;transform:none}}
+h2{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.02em;margin-bottom:28px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about p{color:var(--muted);margin-bottom:24px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 12px;text-align:center;font:500 1.1rem "Space Grotesk",sans-serif;transition:transform .25s,border-color .25s}
+.skill:hover{transform:translateY(-6px);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 40px -24px rgba(40,30,160,.4)}
+.shot{height:180px;position:relative;overflow:hidden;background:linear-gradient(135deg,hsl(var(--h),70%,60%),hsl(calc(var(--h) + 50),70%,55%))}
+.shot::after{content:"";position:absolute;inset:26px 26px 0;background:rgba(255,255,255,.88);border-radius:10px 10px 0 0;transition:transform .4s}
+.card:hover .shot::after{transform:translateY(-12px)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .5s}
+.card:hover .shot img{transform:scale(1.06)}
+.info{padding:18px 20px}.info h3{font-size:1.1rem}.info p{color:var(--muted);font-size:.92rem}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+.contact{text-align:center}.contact p{color:var(--muted);margin:0 auto 28px;max-width:46ch}.contact .social{justify-content:center}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:32px 24px;border-top:1px solid var(--line)}
+@media(max-width:800px){#home,.about{grid-template-columns:1fr}.win{display:none}nav ul{gap:14px}nav .btn{display:none}#home{min-height:auto;padding-top:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln{width:var(--w)}.blocks div,.reveal{opacity:1;transform:none}}
+</style>
 </head>
-
 <body>
-
-    <!-- Header Section -->
-    <header>
-        <a href="#home" class="logo">DS Web Studio</a>
-
-        <div class="bx bx-menu" id="menu-icon"></div>
-
-        <ul class="navbar">
-            <li><a href="#home" class="active">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-
-        <div class="top-btn">
-            <a href="#contact" class="nav-btn">Contact Me</a>
-        </div>
-
-        <!-- Dark / Light Theme Toggle -->
-        <button id="theme-toggle" class="theme-toggle"
-            type="button" aria-label="Switch to light theme">
-            <i class="bx bx-sun"></i>
-        </button>
-    </header>
-
-
-    <!-- Home Section -->
-    <section class="home" id="home">
-
-        <div class="home-content">
-
-            <h3>Hi, I'm</h3>
-
-            <h1>DS</h1>
-
-            <h3>I'm a <span class="multiple-text"></span></h3>
-
-            <p>
-                I'm a passionate Web Developer focused on creating
-                modern, responsive and user-friendly websites.
-                Welcome to DS Web Studio.
-            </p>
-
-            <!-- Social Media -->
-            <div class="social-media">
-
-                <a href="https://www.linkedin.com/in/dibyesh-kumar/"
-                    target="_blank" rel="noopener noreferrer">
-                    <i class="bx bxl-linkedin"></i>
-                </a>
-
-                <a href="https://github.com/DibyeshKumar24"
-                    target="_blank" rel="noopener noreferrer">
-                    <i class="bx bxl-github"></i>
-                </a>
-
-                <a href="https://www.instagram.com/dibyesh.kumarr/"
-                    target="_blank" rel="noopener noreferrer">
-                    <i class="bx bxl-instagram"></i>
-                </a>
-
-            </div>
-
-            <!-- Download Resume -->
-            <div class="text-center m-top-50">
-
-                <a class="btn line-btn-dark btn-icon btn-radius"
-                    href="1739186395567 (2).pdf" download>
-
-                    <i class="bx bx-download"></i>
-                    Download Resume
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- About Section -->
-    <section class="about" id="about">
-
-        <div class="about-content">
-
-            <h2 class="heading">
-                About <span>Me</span>
-            </h2>
-
-            <h3>I'm a <span>Web Developer</span></h3>
-
-            <p>
-                Hello! I'm DS, a web developer passionate about
-                building clean, modern and responsive websites.
-                I enjoy working with HTML, CSS and JavaScript
-                to create engaging digital experiences.
-                My goal is to help businesses establish a
-                professional online presence through attractive
-                and user-friendly website designs.
-            </p>
-
-            <a href="#contact" class="btn">Let's Talk</a>
-
-        </div>
-
-    </section>
-
-
-    <!-- Portfolio Section -->
-    <section class="portfolio" id="portfolio">
-
-        <h2 class="heading">
-            My <span>Portfolio</span>
-        </h2>
-
-        <div class="portfolio-content">
-
-            <div class="row">
-                <img src="1.jpg" alt="Website project 1">
-                <div class="main-row">
-                    <div class="row-text">
-                        <h5>Website Design</h5>
-                    </div>
-                    <div class="row-icon">
-                        <i class="bx bxl-github"></i>
-                    </div>
-                </div>
-                <h4>Website Development</h4>
-            </div>
-
-            <div class="row">
-                <img src="2.jpg" alt="Website project 2">
-                <div class="main-row">
-                    <div class="row-text">
-                        <h5>Website Design</h5>
-                    </div>
-                    <div class="row-icon">
-                        <i class="bx bxl-github"></i>
-                    </div>
-                </div>
-                <h4>Website Development</h4>
-            </div>
-
-            <div class="row">
-                <img src="3.jpg" alt="Website project 3">
-                <div class="main-row">
-                    <div class="row-text">
-                        <h5>Website Design</h5>
-                    </div>
-                    <div class="row-icon">
-                        <i class="bx bxl-github"></i>
-                    </div>
-                </div>
-                <h4>Website Development</h4>
-            </div>
-
-            <div class="row">
-                <img src="4.jpg" alt="Website project 4">
-                <div class="main-row">
-                    <div class="row-text">
-                        <h5>Website Design</h5>
-                    </div>
-                    <div class="row-icon">
-                        <i class="bx bxl-github"></i>
-                    </div>
-                </div>
-                <h4>Website Development</h4>
-            </div>
-
-            <div class="row">
-                <img src="5.jpg" alt="Website project 5">
-                <div class="main-row">
-                    <div class="row-text">
-                        <h5>Website Design</h5>
-                    </div>
-                    <div class="row-icon">
-                        <i class="bx bxl-github"></i>
-                    </div>
-                </div>
-                <h4>Website Development</h4>
-            </div>
-
-            <div class="row">
-                <img src="6.jpg" alt="Website project 6">
-                <div class="main-row">
-                    <div class="row-text">
-                        <h5>Website Design</h5>
-                    </div>
-                    <div class="row-icon">
-                        <i class="bx bxl-github"></i>
-                    </div>
-                </div>
-                <h4>Website Development</h4>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-
-        <h2 class="heading">
-            Contact <span>Me</span>
-        </h2>
-
-        <form action="#">
-
-            <div class="input-box">
-
-                <input type="text"
-                    placeholder="Full Name"
-                    required>
-
-                <input type="email"
-                    placeholder="Email Address"
-                    required>
-
-            </div>
-
-            <div class="input-box">
-
-                <input type="tel"
-                    placeholder="Phone Number">
-
-                <input type="text"
-                    placeholder="Email Subject">
-
-            </div>
-
-            <textarea
-                cols="30"
-                rows="10"
-                placeholder="Your Message"
-                required></textarea>
-
-            <input type="submit"
-                value="Send Message"
-                class="btn">
-
-        </form>
-
-    </section>
-
-
-    <!-- Footer Section -->
-    <footer class="footer">
-
-        <div class="social">
-
-            <a href="https://www.linkedin.com/in/dibyesh-kumar/"
-                target="_blank" rel="noopener noreferrer">
-                <i class="bx bxl-linkedin"></i>
-            </a>
-
-            <a href="https://github.com/DibyeshKumar24"
-                target="_blank" rel="noopener noreferrer">
-                <i class="bx bxl-github"></i>
-            </a>
-
-            <a href="https://www.instagram.com/dibyesh.kumarr/"
-                target="_blank" rel="noopener noreferrer">
-                <i class="bx bxl-instagram"></i>
-            </a>
-
-        </div>
-
-        <p class="copyright">
-            &copy; 2026 DS Web Studio | All Rights Reserved
-        </p>
-
-    </footer>
-
-
-    <!-- Scripts -->
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-    <script src="script.js"></script>
-
+<div class="blob one"></div><div class="blob two"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header><nav>
+<a class="logo" href="#home">DS<b> Web Studio</b></a>
+<ul><li><a href="#home" class="on">Home</a></li><li><a href="#about">About</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="btn" href="#contact">Contact me</a>
+</nav></header>
+
+<section id="home">
+<div>
+<p class="hi">Hi, I’m</p>
+<h1>DS</h1>
+<p class="role"><span id="type"></span><span class="cursor"></span></p>
+<p class="lead">I build modern, responsive and user-friendly websites. Welcome to DS Web Studio.</p>
+<div class="cta"><a class="btn" href="#portfolio">View my work</a><a class="btn ghost" href="1739186395567 (2).pdf">Download resume</a></div>
+<div class="social"><a href="https://www.linkedin.com/in/dibyesh-kumar/">LinkedIn</a><a href="https://github.com/DibyeshKumar24">GitHub</a><a href="https://www.instagram.com/dibyesh.kumarr/">Instagram</a></div>
+</div>
+<div class="win" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln a"></div><div class="ln b"></div><div class="ln c"></div><div class="ln d"></div><div class="blocks"><div></div><div></div><div></div></div></div></div>
+</section>
+
+<section id="about"><div class="about reveal">
+<div><h2>About me</h2><p>Hello! I’m DS, a web developer who builds clean, modern and responsive websites with HTML, CSS and JavaScript. I help businesses build a professional online presence with attractive, easy-to-use designs.</p><a class="btn" href="#contact">Let’s talk</a></div>
+<div class="skills"><div class="skill">HTML</div><div class="skill">CSS</div><div class="skill">JavaScript</div><div class="skill">Responsive</div><div class="skill">UI design</div><div class="skill">Deployment</div></div>
+</div></section>
+
+<section id="portfolio"><h2 class="reveal">My portfolio</h2>
+<div class="grid" id="grid"></div></section>
+
+<section id="contact" class="contact reveal"><h2>Contact me</h2>
+<p>Have a website in mind? Reach out on any of these and I’ll reply soon.</p>
+<div class="social"><a href="https://www.linkedin.com/in/dibyesh-kumar/">LinkedIn</a><a href="https://github.com/DibyeshKumar24">GitHub</a><a href="https://www.instagram.com/dibyesh.kumarr/">Instagram</a></div></section>
+
+<footer>© 2026 DS Web Studio. All rights reserved.</footer>
+
+<script>
+(function(){
+const cv=document.getElementById("bg"),cx=cv.getContext("2d");
+let W,H,P=[],m={x:-999,y:-999},c1="#7b74ff",c2="#35d6a8",f=0;
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ const n=Math.min(80,Math.floor(W*H/16000));
+ P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.8+1}))}
+function draw(){
+ if(f++%30===0){const s=getComputedStyle(document.documentElement);c1=s.getPropertyValue("--accent").trim()||c1;c2=s.getPropertyValue("--accent2").trim()||c2}
+ cx.clearRect(0,0,W,H);
+ for(const p of P){if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  cx.globalAlpha=.7;cx.fillStyle=c1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
+ cx.lineWidth=1;
+ for(let i=0;i<P.length;i++){const a=P[i];
+  for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+   if(d<130){cx.globalAlpha=(1-d/130)*.35;cx.strokeStyle=c1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  const dm=Math.hypot(a.x-m.x,a.y-m.y);
+  if(dm<170){cx.globalAlpha=(1-dm/170)*.6;cx.strokeStyle=c2;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(m.x,m.y);cx.stroke()}}
+ if(!still)requestAnimationFrame(draw)}
+addEventListener("resize",()=>{size();if(still)draw()});
+addEventListener("mousemove",e=>{m.x=e.clientX;m.y=e.clientY});
+addEventListener("mouseleave",()=>{m.x=m.y=-999});
+size();draw();
+})();
+
+const roles=["Web Developer","Frontend Designer","Responsive Site Builder"];
+const el=document.getElementById("type");let r=0,c=0,del=false;
+function tick(){const w=roles[r];el.textContent=w.slice(0,c);
+ if(!del&&c===w.length){del=true;return setTimeout(tick,1500)}
+ if(del&&c===0){del=false;r=(r+1)%roles.length}
+ c+=del?-1:1;setTimeout(tick,del?40:80)}
+tick();
+
+const g=document.getElementById("grid");
+for(let i=1;i<=6;i++){g.insertAdjacentHTML("beforeend",`<article class="card reveal" style="--h:${i*55};transition-delay:${(i%3)*.1}s"><div class="shot"><img src="${i}.jpg" alt="Project ${i}" onerror="this.remove()"></div><div class="info"><h3>Website design</h3><p>Website development · Project ${i}</p></div></article>`)}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
+const links=[...document.querySelectorAll("nav ul a")];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section").forEach(s=>so.observe(s));
+</script>
 </body>
 </html>
-
