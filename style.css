@@ -645,5 +645,14 @@ body::before {
         animation: none;
     }
 }
+.home {
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(59, 130, 246, 0.25),
+            transparent 40%
+        ),
+        var(--bg-color) !important;
+}
 
 
