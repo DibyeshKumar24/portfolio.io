@@ -62,7 +62,7 @@ header {
     font-size: 3rem;
     font-weight: 800;
     cursor: pointer;
-    background: -webkit-linear-gradient(#16ff00, #ffed00);
+    background: linear-gradient(135deg, #60a5fa, #2563eb);
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -450,7 +450,8 @@ span {
         min-height: 100vh;
         display: flex;
         flex-direction: column;
-        background: rgba(0, 0, 0, 0.9);
+        background: var(--second-bg-color);
+        border: 1px solid var(--main-color);
         transition: all 0.3s ease;
         backdrop-filter: blur(10px);
     }
