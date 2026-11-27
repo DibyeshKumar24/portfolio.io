@@ -508,3 +508,26 @@ span {
         margin: 2rem 0;
     }
 }
+
+/* Dark / Light Theme Toggle */
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--second-bg-color);
+    color: var(--main-color);
+    border: 2px solid var(--main-color);
+    font-size: 2.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--main-color);
+    color: #fff;
+    transform: rotate(20deg);
+}
