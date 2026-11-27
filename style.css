@@ -20,8 +20,8 @@
 
 /* Light Theme */
 [data-theme="light"] {
-    --bg-color: #f1f5f9;
-    --second-bg-color: #dbeafe;
+    --bg-color: #dbeafe;
+    --second-bg-color: #bfdbfe;
     --text-color: #172554;
     --main-color: #2563eb;
 }
