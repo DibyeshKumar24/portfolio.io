@@ -137,6 +137,26 @@ nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width
 .contact .status{margin:0;color:var(--accent2);font-size:.92rem;min-height:1.4em;text-align:center}
 .form .btn:disabled{opacity:.6;cursor:wait}
 @media(max-width:480px){.mern div{padding:18px}.mern b{font-size:2rem}}
+.chat-fab{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:56;border:0;cursor:pointer;padding:12px 18px;border-radius:999px;background:var(--accent);color:#fff;font:500 .95rem Inter,system-ui,sans-serif;box-shadow:0 10px 24px -8px var(--accent);transition:transform .2s}.chat-fab:hover{transform:translateY(-3px)}
+.chat{position:fixed;right:20px;bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:57;width:min(380px,calc(100vw - 24px));height:min(520px,calc(100vh - 220px));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -20px rgba(20,20,80,.45);overflow:hidden;animation:chatIn .3s cubic-bezier(.2,.7,.2,1)}
+.chat[hidden]{display:none}
+@keyframes chatIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.ch-head{position:relative;padding:14px 52px 14px 16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.ch-head b{display:block;font:700 1rem "Space Grotesk",sans-serif}.ch-head span{font-size:.8rem;opacity:.92}
+.ch-head button{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;cursor:pointer}
+.ch-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:.93rem;line-height:1.5;white-space:pre-wrap;animation:rise .3s both}
+.msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.typing i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.ch-chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}.ch-chips[hidden]{display:none}
+.ch-chips button{font:inherit;font-size:.8rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--accent);cursor:pointer;transition:border-color .2s}.ch-chips button:hover{border-color:var(--accent)}
+.ch-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.ch-form input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px}
+.ch-form input:focus{outline:none;border-color:var(--accent)}
+.ch-form button{width:44px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;font-size:1rem}.ch-form button:disabled{opacity:.5;cursor:wait}
+@media(max-width:600px){.chat{right:12px;left:12px;width:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));height:min(480px,calc(100vh - 260px))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.code span{width:auto}.reveal{opacity:1;transform:none}h2::after{width:56px}}
 </style>
 </head>
@@ -203,6 +223,13 @@ nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width
 <form class="form" id="cform"><input name="who" placeholder="Your name" required aria-label="Your name"><input name="email" type="email" placeholder="Your email (optional)" aria-label="Your email"><textarea name="msg" placeholder="Tell me about your project" required aria-label="Your message"></textarea><button class="btn" id="fbtn" type="submit">Send message</button><p class="status" id="fstat" role="status"></p></form>
 <div class="social"><a href="https://www.linkedin.com/in/dibyesh-kumar/">LinkedIn</a><a href="https://github.com/DibyeshKumar24">GitHub</a><a href="https://www.instagram.com/dibyesh.kumarr/">Instagram</a></div></section>
 
+<button class="chat-fab" id="cfab" aria-label="Open AI chat assistant" aria-expanded="false">✦ Ask AI</button>
+<div class="chat" id="chatbox" role="dialog" aria-label="AI chat assistant" hidden>
+<div class="ch-head"><b>Ask Dibyesh’s AI</b><span>Answers about skills, services and projects</span><button id="cclose" aria-label="Close chat">✕</button></div>
+<div class="ch-body" id="cbody" aria-live="polite"></div>
+<div class="ch-chips" id="cchips"><button type="button">What do you build?</button><button type="button">What is your tech stack?</button><button type="button">How can I contact you?</button></div>
+<form class="ch-form" id="chatform"><input id="cin" placeholder="Type your question…" maxlength="500" autocomplete="off" aria-label="Your question"><button type="submit" id="csend" aria-label="Send">➤</button></form>
+</div>
 <a class="wa" id="wa" href="#contact" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">Chat on WhatsApp</a>
 <footer>© 2026 DS Web Studio. All rights reserved.</footer>
 
@@ -289,6 +316,24 @@ const shut=()=>{nl.classList.remove("open");mb.textContent="☰";mb.setAttribute
 mb.addEventListener("click",()=>{const o=nl.classList.toggle("open");mb.textContent=o?"✕":"☰";mb.setAttribute("aria-expanded",String(o))});
 nl.querySelectorAll("a").forEach(a=>a.addEventListener("click",shut));
 addEventListener("resize",()=>{if(innerWidth>860)shut()});
+const cfab=document.getElementById("cfab"),chatbox=document.getElementById("chatbox"),cbody=document.getElementById("cbody"),cin=document.getElementById("cin"),csend=document.getElementById("csend"),cchips=document.getElementById("cchips");
+const hist=[];
+function add(text,cls){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;cbody.appendChild(d);cbody.scrollTop=cbody.scrollHeight;return d}
+function openChat(o){chatbox.hidden=!o;cfab.setAttribute("aria-expanded",String(o));cfab.textContent=o?"✕ Close":"✦ Ask AI";if(o){if(!cbody.children.length)add("Hi! I’m Dibyesh’s AI assistant. Ask me about his skills, services or projects.","bot");cin.focus()}}
+cfab.addEventListener("click",()=>openChat(chatbox.hidden));
+document.getElementById("cclose").addEventListener("click",()=>openChat(false));
+async function ask(q){
+ add(q,"me");hist.push({role:"user",content:q});cchips.hidden=true;
+ const t=add("","bot typing");t.innerHTML="<i></i><i></i><i></i>";
+ if(!API_URL){t.className="msg bot";t.textContent="The chat is not connected yet. Please use the contact form or WhatsApp.";hist.pop();return}
+ csend.disabled=true;
+ try{const r=await fetch(API_URL+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-10)})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"Failed");
+  t.className="msg bot";t.textContent=d.reply;hist.push({role:"assistant",content:d.reply})}
+ catch(err){t.className="msg bot";t.textContent="Sorry, I can’t answer right now. Please try the contact form or WhatsApp.";hist.pop()}
+ csend.disabled=false;cbody.scrollTop=cbody.scrollHeight}
+document.getElementById("chatform").addEventListener("submit",e=>{e.preventDefault();const q=cin.value.trim();if(!q||csend.disabled)return;cin.value="";ask(q)});
+cchips.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{openChat(true);ask(b.textContent)}));
 </script>
 </body>
 </html>
