@@ -77,17 +77,38 @@ h2{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.02em;margin-bottom:28px}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
 .contact{text-align:center}.contact p{color:var(--muted);margin:0 auto 28px;max-width:46ch}.contact .social{justify-content:center}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:32px 24px;border-top:1px solid var(--line)}
+h2::after{content:"";display:block;width:0;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin-top:10px;transition:width .8s .3s}
+.in h2::after,h2.in::after{width:56px}.contact h2::after{margin-inline:auto}
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:70}
+#glow{position:fixed;left:0;top:0;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 65%);filter:blur(20px);opacity:0;z-index:-1;pointer-events:none;transition:opacity .4s}
+.navr{display:flex;align-items:center;gap:12px}
+.tgl{background:transparent;border:1.5px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.05rem;transition:transform .3s,border-color .2s}.tgl:hover{border-color:var(--accent);transform:rotate(25deg)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.sv{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 22px;transition:transform .3s,border-color .3s}.sv:hover{transform:translateY(-6px);border-color:var(--accent)}
+.sv i{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));font-style:normal;font-size:1.3rem;margin-bottom:16px;transition:transform .4s}.sv:hover i{transform:rotate(-8deg) scale(1.1)}
+.sv h3{font-size:1.1rem;margin-bottom:6px}.sv p{color:var(--muted);font-size:.92rem}
+.svc:not(.in) .sv{opacity:0}.svc.in .sv{animation:rise .6s both}.svc.in .sv:nth-child(2){animation-delay:.12s}.svc.in .sv:nth-child(3){animation-delay:.24s}.svc.in .sv:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.card.tilt{transition:transform .15s,box-shadow .3s}
+.links{display:flex;gap:14px;margin-top:14px}.links a{font-size:.88rem;font-weight:500;color:var(--accent);border-bottom:1.5px solid transparent}.links a:hover{border-color:var(--accent)}
+.form{max-width:520px;margin:0 auto 32px;display:grid;gap:12px;text-align:left}
+.form input,.form textarea{width:100%;background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;transition:border-color .2s,box-shadow .2s}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.form textarea{min-height:120px;resize:vertical}.form .btn{border:0;cursor:pointer;font:inherit;font-weight:500}
+.wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;padding:12px 18px;border-radius:999px;background:#168a44;color:#fff;font-weight:500;font-size:.95rem;animation:pulse 2.4s infinite;transition:transform .2s}.wa:hover{transform:translateY(-3px)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,138,68,.55)}70%{box-shadow:0 0 0 16px rgba(22,138,68,0)}100%{box-shadow:0 0 0 0 rgba(22,138,68,0)}}
 @media(max-width:800px){#home,.about{grid-template-columns:1fr}.visual{display:none}nav ul{gap:14px}nav .btn{display:none}#home{min-height:auto;padding-top:56px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.code span{width:auto}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.code span{width:auto}.reveal{opacity:1;transform:none}h2::after{width:56px}}
 </style>
 </head>
 <body>
 <div class="blob one"></div><div class="blob two"></div>
 <canvas id="bg" aria-hidden="true"></canvas>
+<div id="prog"></div><div id="glow"></div>
 <header><nav>
 <a class="logo" href="#home">DS<b> Web Studio</b></a>
-<ul><li><a href="#home" class="on">Home</a></li><li><a href="#about">About</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul>
-<a class="btn" href="#contact">Contact me</a>
+<ul><li><a href="#home" class="on">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul>
+<div class="navr"><a class="btn" href="#contact">Contact me</a><button class="tgl" id="tgl" aria-label="Switch light or dark theme"></button></div>
 </nav></header>
 
 <section id="home">
@@ -119,13 +140,23 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:32px 24px;bo
 <div class="skills"><div class="skill">HTML</div><div class="skill">CSS</div><div class="skill">JavaScript</div><div class="skill">Responsive</div><div class="skill">UI design</div><div class="skill">Deployment</div></div>
 </div></section>
 
+<section id="services"><h2 class="reveal">Services</h2>
+<div class="svc reveal">
+<div class="sv"><i>🌐</i><h3>Business websites</h3><p>Clean, fast sites that present your business and bring in enquiries.</p></div>
+<div class="sv"><i>💼</i><h3>Portfolio sites</h3><p>Personal sites that show your work and skills clearly.</p></div>
+<div class="sv"><i>🛒</i><h3>E-commerce stores</h3><p>Product pages, cart and checkout that work well on phones.</p></div>
+<div class="sv"><i>⚡</i><h3>Landing pages</h3><p>Single-page designs focused on one clear action.</p></div>
+</div></section>
+
 <section id="portfolio"><h2 class="reveal">My portfolio</h2>
 <div class="grid" id="grid"></div></section>
 
 <section id="contact" class="contact reveal"><h2>Contact me</h2>
-<p>Have a website in mind? Reach out on any of these and I’ll reply soon.</p>
+<p>Have a website in mind? Send a message and I’ll reply on WhatsApp.</p>
+<form class="form" id="cform"><input name="who" placeholder="Your name" required aria-label="Your name"><textarea name="msg" placeholder="Tell me about your project" required aria-label="Your message"></textarea><button class="btn" type="submit">Send on WhatsApp</button></form>
 <div class="social"><a href="https://www.linkedin.com/in/dibyesh-kumar/">LinkedIn</a><a href="https://github.com/DibyeshKumar24">GitHub</a><a href="https://www.instagram.com/dibyesh.kumarr/">Instagram</a></div></section>
 
+<a class="wa" id="wa" href="#contact" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">Chat on WhatsApp</a>
 <footer>© 2026 DS Web Studio. All rights reserved.</footer>
 
 <script>
@@ -168,12 +199,34 @@ const projects=[
  {t:"Coaching Institute Website",d:"Course details, faculty section, results showcase and an admission enquiry form.",tags:["HTML","CSS","JavaScript"]},
  {t:"E-commerce Store",d:"Product grid with categories, cart and a clean checkout flow, built mobile-first.",tags:["HTML","CSS","JavaScript"]}
 ];
-projects.forEach((p,i)=>{const n=i+1;g.insertAdjacentHTML("beforeend",`<article class="card reveal" style="--h:${n*55};transition-delay:${(i%3)*.1}s"><div class="shot"><img src="${n}.jpg" alt="${p.t}" onerror="this.remove()"></div><div class="info"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join("")}</div></div></article>`)});
+projects.forEach((p,i)=>{const n=i+1;g.insertAdjacentHTML("beforeend",`<article class="card reveal" style="--h:${n*55};transition-delay:${(i%3)*.1}s"><div class="shot"><img src="${n}.jpg" alt="${p.t}" onerror="this.remove()"></div><div class="info"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join("")}</div>${p.live||p.code?`<div class="links">${p.live?`<a href="${p.live}" target="_blank" rel="noopener">Live demo</a>`:""}${p.code?`<a href="${p.code}" target="_blank" rel="noopener">Code</a>`:""}</div>`:""}</div></article>`)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
 const links=[...document.querySelectorAll("nav ul a")];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("section").forEach(s=>so.observe(s));
+
+/* ===== Settings: put your WhatsApp number here (country code + number, no + or spaces) ===== */
+const WHATSAPP="91XXXXXXXXXX";
+const wa=document.getElementById("wa");if(!WHATSAPP.includes("X"))wa.href="https://wa.me/"+WHATSAPP;
+document.getElementById("cform").addEventListener("submit",e=>{e.preventDefault();const f=e.target.elements,t="Hi Dibyesh, I’m "+f.who.value+". "+f.msg.value;window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t),"_blank","noopener")});
+
+const root=document.documentElement,tg=document.getElementById("tgl");
+const cur=()=>root.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+const paint=()=>{tg.textContent=cur()==="dark"?"☀":"☾"};
+try{const s=localStorage.getItem("theme");if(s)root.dataset.theme=s}catch(e){}
+paint();
+tg.addEventListener("click",()=>{const n=cur()==="dark"?"light":"dark";root.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}paint()});
+
+const prog=document.getElementById("prog"),glow=document.getElementById("glow");
+addEventListener("scroll",()=>{const h=root.scrollHeight-innerHeight;prog.style.transform="scaleX("+(h>0?scrollY/h:0)+")"},{passive:true});
+addEventListener("mousemove",e=>{glow.style.transform="translate("+(e.clientX-180)+"px,"+(e.clientY-180)+"px)";glow.style.opacity=.16});
+
+if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelectorAll(".card").forEach(cd=>{
+ cd.addEventListener("mouseenter",()=>cd.classList.add("tilt"));
+ cd.addEventListener("mousemove",e=>{const b=cd.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;cd.style.transform="perspective(800px) rotateX("+(-y*8)+"deg) rotateY("+(x*8)+"deg) translateY(-8px)"});
+ cd.addEventListener("mouseleave",()=>{cd.style.transform=""});
+});
 </script>
 </body>
 </html>
