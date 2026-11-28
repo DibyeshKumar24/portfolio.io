@@ -35,7 +35,7 @@ nav ul a:hover,nav ul a.on{color:var(--accent)}
 section{max-width:1100px;margin:auto;padding:96px 24px}
 #home{min-height:88vh;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .hi{color:var(--muted);font-size:1.1rem}
-h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1.25;padding-bottom:.06em;font-weight:700;letter-spacing:-.04em;background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1.25;padding-bottom:.06em;font-weight:700;letter-spacing:-.04em;background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite,heroIn .8s .2s cubic-bezier(.2,.7,.2,1) both}
 @keyframes flow{to{background-position:200% center}}
 .role{font:500 clamp(1.3rem,3vw,1.8rem)/1.3 "Space Grotesk",sans-serif;margin:14px 0 18px;min-height:2.4rem}
 .cursor{display:inline-block;width:3px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
@@ -64,7 +64,7 @@ h2{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.02em;margin-bottom:28px}
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 12px;text-align:center;font:500 1.1rem "Space Grotesk",sans-serif;transition:transform .25s,border-color .25s}
 .skill:hover{transform:translateY(-6px);border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .3s,box-shadow .3s}
 .card:hover{transform:translateY(-8px);box-shadow:0 24px 40px -24px rgba(40,30,160,.4)}
 .shot{height:180px;position:relative;overflow:hidden;background:linear-gradient(135deg,hsl(var(--h),70%,60%),hsl(calc(var(--h) + 50),70%,55%))}
@@ -97,7 +97,46 @@ h2::after{content:"";display:block;width:0;height:4px;border-radius:4px;backgrou
 .form textarea{min-height:120px;resize:vertical}.form .btn{border:0;cursor:pointer;font:inherit;font-weight:500}
 .wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;padding:12px 18px;border-radius:999px;background:#168a44;color:#fff;font-weight:500;font-size:.95rem;animation:pulse 2.4s infinite;transition:transform .2s}.wa:hover{transform:translateY(-3px)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,138,68,.55)}70%{box-shadow:0 0 0 16px rgba(22,138,68,0)}100%{box-shadow:0 0 0 0 rgba(22,138,68,0)}}
-@media(max-width:800px){#home,.about{grid-template-columns:1fr}.visual{display:none}nav ul{gap:14px}nav .btn{display:none}#home{min-height:auto;padding-top:56px}}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}}
+#home>div:first-child>*:not(h1){animation:heroIn .8s cubic-bezier(.2,.7,.2,1) both}
+#home>div:first-child>:nth-child(1){animation-delay:.1s}#home>div:first-child>:nth-child(3){animation-delay:.4s}#home>div:first-child>:nth-child(4){animation-delay:.55s}#home>div:first-child>:nth-child(5){animation-delay:.7s}#home>div:first-child>:nth-child(6){animation-delay:.85s}
+.visual{animation:heroIn 1s .5s cubic-bezier(.2,.7,.2,1) both}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}.btn:hover::after{transform:translateX(120%)}
+nav ul a{position:relative}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}nav ul a:hover::after,nav ul a.on::after{transform:scaleX(1)}
+.about:not(.in) .skill{opacity:0}.about.in .skill{animation:rise .5s both}.about.in .skill:nth-child(2){animation-delay:.08s}.about.in .skill:nth-child(3){animation-delay:.16s}.about.in .skill:nth-child(4){animation-delay:.24s}.about.in .skill:nth-child(5){animation-delay:.32s}.about.in .skill:nth-child(6){animation-delay:.4s}
+.menu{display:none;background:transparent;border:1.5px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+@media(max-width:860px){
+ section{padding:64px 20px}
+ nav{padding:12px 20px}
+ #home,.about{grid-template-columns:1fr;gap:36px}
+ #home{min-height:auto;padding-top:40px}
+ .visual{max-width:440px;width:100%;margin:0 auto;padding:18px 14px}
+ .b1{right:-4px}.b2{left:-6px}
+ .menu{display:inline-grid;place-items:center}
+ nav .navr .btn{display:none}
+ nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 16px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+ nav ul.open{opacity:1;transform:none;pointer-events:auto}
+ nav ul a{display:block;padding:12px 0;font-size:1.05rem}nav ul a::after{display:none}
+ .skills{grid-template-columns:repeat(2,1fr)}
+ .code{font-size:12.5px;padding:18px 16px 20px}
+ .cta .btn{flex:1;text-align:center}
+ .wa{width:54px;height:54px;padding:0;display:grid;place-items:center;font-size:0}.wa::before{content:"💬";font-size:1.4rem}
+}
+@media(max-width:480px){.social{flex-wrap:wrap;gap:12px 18px}.cta .btn{flex:1 1 100%}}
+@media(max-width:1000px){nav .navr .btn{display:none}}
+.mern{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mern div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;font:500 1.05rem "Space Grotesk",sans-serif;transition:transform .3s,border-color .3s}.mern div:hover{transform:translateY(-6px);border-color:var(--accent)}
+.mern b{display:block;font-size:2.4rem;line-height:1.1;margin-bottom:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.about:not(.in) .mern div{opacity:0}.about.in .mern div{animation:rise .5s both}.about.in .mern div:nth-child(2){animation-delay:.1s}.about.in .mern div:nth-child(3){animation-delay:.2s}.about.in .mern div:nth-child(4){animation-delay:.3s}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}.grp h3{font-size:1rem;color:var(--muted);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:.9rem;transition:transform .2s,border-color .2s,color .2s}.chips span:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.stack:not(.in) .chips span{opacity:0}.stack.in .chips span{animation:rise .5s both}.stack.in .chips span:nth-child(2){animation-delay:.07s}.stack.in .chips span:nth-child(3){animation-delay:.14s}.stack.in .chips span:nth-child(4){animation-delay:.21s}.stack.in .chips span:nth-child(5){animation-delay:.28s}
+.contact .status{margin:0;color:var(--accent2);font-size:.92rem;min-height:1.4em;text-align:center}
+.form .btn:disabled{opacity:.6;cursor:wait}
+@media(max-width:480px){.mern div{padding:18px}.mern b{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.code span{width:auto}.reveal{opacity:1;transform:none}h2::after{width:56px}}
 </style>
 </head>
@@ -107,8 +146,8 @@ h2::after{content:"";display:block;width:0;height:4px;border-radius:4px;backgrou
 <div id="prog"></div><div id="glow"></div>
 <header><nav>
 <a class="logo" href="#home">DS<b> Web Studio</b></a>
-<ul><li><a href="#home" class="on">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul>
-<div class="navr"><a class="btn" href="#contact">Contact me</a><button class="tgl" id="tgl" aria-label="Switch light or dark theme"></button></div>
+<ul><li><a href="#home" class="on">Home</a></li><li><a href="#about">About</a></li><li><a href="#stack">Stack</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul>
+<div class="navr"><a class="btn" href="#contact">Contact me</a><button class="tgl" id="tgl" aria-label="Switch light or dark theme"></button><button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </nav></header>
 
 <section id="home">
@@ -116,7 +155,7 @@ h2::after{content:"";display:block;width:0;height:4px;border-radius:4px;backgrou
 <p class="hi">Hi, I am</p>
 <h1>Dibyesh</h1>
 <p class="role"><span id="type"></span><span class="cursor"></span></p>
-<p class="lead">I build modern, responsive and user-friendly websites. Welcome to DS Web Studio.</p>
+<p class="lead">I build modern, responsive full-stack web apps with MongoDB, Express, React and Node.js. Welcome to DS Web Studio.</p>
 <div class="cta"><a class="btn" href="#portfolio">View my work</a><a class="btn ghost" href="https://portfolio-io-green.vercel.app/1739186395567%20(2).pdf">Download resume</a></div>
 <div class="social"><a href="https://www.linkedin.com/in/dibyesh-kumar/">LinkedIn</a><a href="https://github.com/DibyeshKumar24">GitHub</a><a href="https://www.instagram.com/dibyesh.kumarr/">Instagram</a></div>
 </div>
@@ -125,8 +164,8 @@ h2::after{content:"";display:block;width:0;height:4px;border-radius:4px;backgrou
 <div class="code">
 <span style="--n:19;--d:.4s"><b class="k">const</b> developer <b class="o">=</b> {</span>
 <span style="--n:18;--d:1.1s">  name: <b class="s">"Dibyesh"</b>,</span>
-<span style="--n:24;--d:1.8s">  role: <b class="s">"Web Developer"</b>,</span>
-<span style="--n:32;--d:2.5s">  skills: [<b class="s">"HTML"</b>, <b class="s">"CSS"</b>, <b class="s">"JS"</b>],</span>
+<span style="--n:31;--d:1.8s">  role: <b class="s">"MERN Stack Developer"</b>,</span>
+<span style="--n:30;--d:2.5s">  stack: [<b class="s">"M"</b>, <b class="s">"E"</b>, <b class="s">"R"</b>, <b class="s">"N"</b>],</span>
 <span style="--n:28;--d:3.2s">  focus: <b class="s">"Responsive sites"</b>,</span>
 <span style="--n:19;--d:3.9s">  openToWork: <b class="k">true</b>,</span>
 <span style="--n:2;--d:4.6s">};</span>
@@ -136,8 +175,16 @@ h2::after{content:"";display:block;width:0;height:4px;border-radius:4px;backgrou
 </section>
 
 <section id="about"><div class="about reveal">
-<div><h2>About me</h2><p>Hello! I’m DS, a web developer who builds clean, modern and responsive websites with HTML, CSS and JavaScript. I help businesses build a professional online presence with attractive, easy-to-use designs.</p><a class="btn" href="#contact">Let’s talk</a></div>
-<div class="skills"><div class="skill">HTML</div><div class="skill">CSS</div><div class="skill">JavaScript</div><div class="skill">Responsive</div><div class="skill">UI design</div><div class="skill">Deployment</div></div>
+<div><h2>About me</h2><p>Hello! I’m Dibyesh, a MERN stack developer who builds clean, modern and responsive web apps, from the React interface to the Node.js and MongoDB backend. I help businesses build a professional online presence with attractive, easy-to-use designs.</p><a class="btn" href="#contact">Let’s talk</a></div>
+<div class="mern"><div><b>M</b>MongoDB</div><div><b>E</b>Express.js</div><div><b>R</b>React.js</div><div><b>N</b>Node.js</div></div>
+</div></section>
+
+<section id="stack"><h2 class="reveal">Tech stack</h2>
+<div class="stack reveal">
+<div class="grp"><h3>Frontend</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React.js</span><span>Responsive design</span></div></div>
+<div class="grp"><h3>Backend</h3><div class="chips"><span>Node.js</span><span>Express.js</span><span>REST APIs</span></div></div>
+<div class="grp"><h3>Database</h3><div class="chips"><span>MongoDB</span><span>Mongoose</span></div></div>
+<div class="grp"><h3>Tools</h3><div class="chips"><span>Git</span><span>GitHub</span><span>Postman</span><span>Vercel</span></div></div>
 </div></section>
 
 <section id="services"><h2 class="reveal">Services</h2>
@@ -152,8 +199,8 @@ h2::after{content:"";display:block;width:0;height:4px;border-radius:4px;backgrou
 <div class="grid" id="grid"></div></section>
 
 <section id="contact" class="contact reveal"><h2>Contact me</h2>
-<p>Have a website in mind? Send a message and I’ll reply on WhatsApp.</p>
-<form class="form" id="cform"><input name="who" placeholder="Your name" required aria-label="Your name"><textarea name="msg" placeholder="Tell me about your project" required aria-label="Your message"></textarea><button class="btn" type="submit">Send on WhatsApp</button></form>
+<p>Have a website in mind? Send a message and I’ll get back to you soon.</p>
+<form class="form" id="cform"><input name="who" placeholder="Your name" required aria-label="Your name"><input name="email" type="email" placeholder="Your email (optional)" aria-label="Your email"><textarea name="msg" placeholder="Tell me about your project" required aria-label="Your message"></textarea><button class="btn" id="fbtn" type="submit">Send message</button><p class="status" id="fstat" role="status"></p></form>
 <div class="social"><a href="https://www.linkedin.com/in/dibyesh-kumar/">LinkedIn</a><a href="https://github.com/DibyeshKumar24">GitHub</a><a href="https://www.instagram.com/dibyesh.kumarr/">Instagram</a></div></section>
 
 <a class="wa" id="wa" href="#contact" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">Chat on WhatsApp</a>
@@ -184,7 +231,7 @@ addEventListener("mousemove",e=>{m.x=e.clientX;m.y=e.clientY});
 addEventListener("mouseleave",()=>{m.x=m.y=-999});
 size();draw();
 })();
-const roles=["Web Developer","Frontend Designer","Responsive Site Builder"];
+const roles=["MERN Stack Developer","Full-Stack Web Developer","Responsive Site Builder"];
 const el=document.getElementById("type");let r=0,c=0,del=false;
 function tick(){const w=roles[r];el.textContent=w.slice(0,c);
  if(!del&&c===w.length){del=true;return setTimeout(tick,1500)}
@@ -209,7 +256,17 @@ document.querySelectorAll("section").forEach(s=>so.observe(s));
 /* ===== Settings: put your WhatsApp number here (country code + number, no + or spaces) ===== */
 const WHATSAPP="91XXXXXXXXXX";
 const wa=document.getElementById("wa");if(!WHATSAPP.includes("X"))wa.href="https://wa.me/"+WHATSAPP;
-document.getElementById("cform").addEventListener("submit",e=>{e.preventDefault();const f=e.target.elements,t="Hi Dibyesh, I’m "+f.who.value+". "+f.msg.value;window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t),"_blank","noopener")});
+const API_URL=""; /* paste your backend URL here, e.g. https://portfolio-api.onrender.com (no slash at the end) */
+const fb=document.getElementById("fbtn"),fs=document.getElementById("fstat");
+if(!API_URL)fb.textContent="Send on WhatsApp";
+document.getElementById("cform").addEventListener("submit",async e=>{e.preventDefault();const f=e.target.elements;
+ if(!API_URL){window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Hi Dibyesh, I’m "+f.who.value+". "+f.msg.value),"_blank","noopener");return}
+ fb.disabled=true;fs.textContent="Sending…";
+ try{const r=await fetch(API_URL+"/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:f.who.value,email:f.email.value,message:f.msg.value})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"Failed");
+  fs.textContent="Thanks! Your message has been sent.";e.target.reset()}
+ catch(err){fs.textContent="Could not send. Please try WhatsApp instead."}
+ fb.disabled=false});
 
 const root=document.documentElement,tg=document.getElementById("tgl");
 const cur=()=>root.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
@@ -227,6 +284,11 @@ if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:red
  cd.addEventListener("mousemove",e=>{const b=cd.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;cd.style.transform="perspective(800px) rotateX("+(-y*8)+"deg) rotateY("+(x*8)+"deg) translateY(-8px)"});
  cd.addEventListener("mouseleave",()=>{cd.style.transform=""});
 });
+const mb=document.getElementById("menu"),nl=document.querySelector("nav ul");
+const shut=()=>{nl.classList.remove("open");mb.textContent="☰";mb.setAttribute("aria-expanded","false")};
+mb.addEventListener("click",()=>{const o=nl.classList.toggle("open");mb.textContent=o?"✕":"☰";mb.setAttribute("aria-expanded",String(o))});
+nl.querySelectorAll("a").forEach(a=>a.addEventListener("click",shut));
+addEventListener("resize",()=>{if(innerWidth>860)shut()});
 </script>
 </body>
 </html>
