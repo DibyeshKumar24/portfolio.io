@@ -223,9 +223,9 @@ nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width
 <form class="form" id="cform"><input name="who" placeholder="Your name" required aria-label="Your name"><input name="email" type="email" placeholder="Your email (optional)" aria-label="Your email"><textarea name="msg" placeholder="Tell me about your project" required aria-label="Your message"></textarea><button class="btn" id="fbtn" type="submit">Send message</button><p class="status" id="fstat" role="status"></p></form>
 <div class="social"><a href="https://www.linkedin.com/in/dibyesh-kumar/">LinkedIn</a><a href="https://github.com/DibyeshKumar24">GitHub</a><a href="https://www.instagram.com/dibyesh.kumarr/">Instagram</a></div></section>
 
-<button class="chat-fab" id="cfab" aria-label="Open AI chat assistant" aria-expanded="false">✦ Ask AI</button>
-<div class="chat" id="chatbox" role="dialog" aria-label="AI chat assistant" hidden>
-<div class="ch-head"><b>Ask Dibyesh’s AI</b><span>Answers about skills, services and projects</span><button id="cclose" aria-label="Close chat">✕</button></div>
+<button class="chat-fab" id="cfab" aria-label="Open chat assistant" aria-expanded="false">✦ Ask DS Nova</button>
+<div class="chat" id="chatbox" role="dialog" aria-label="Chat assistant" hidden>
+<div class="ch-head"><b>Chat with DS Nova</b><span>Your guide to Dibyesh’s work</span><button id="cclose" aria-label="Close chat">✕</button></div>
 <div class="ch-body" id="cbody" aria-live="polite"></div>
 <div class="ch-chips" id="cchips"><button type="button">What do you build?</button><button type="button">What is your tech stack?</button><button type="button">How can I contact you?</button></div>
 <form class="ch-form" id="chatform"><input id="cin" placeholder="Type your question…" maxlength="500" autocomplete="off" aria-label="Your question"><button type="submit" id="csend" aria-label="Send">➤</button></form>
@@ -317,20 +317,36 @@ mb.addEventListener("click",()=>{const o=nl.classList.toggle("open");mb.textCont
 nl.querySelectorAll("a").forEach(a=>a.addEventListener("click",shut));
 addEventListener("resize",()=>{if(innerWidth>860)shut()});
 const cfab=document.getElementById("cfab"),chatbox=document.getElementById("chatbox"),cbody=document.getElementById("cbody"),cin=document.getElementById("cin"),csend=document.getElementById("csend"),cchips=document.getElementById("cchips");
+/* ===== Chat assistant name: change it here ===== */
+const BOT="DS Nova";
 const hist=[];
+document.querySelector(".ch-head b").textContent="Chat with "+BOT;cfab.textContent="✦ Ask "+BOT;
 function add(text,cls){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;cbody.appendChild(d);cbody.scrollTop=cbody.scrollHeight;return d}
-function openChat(o){chatbox.hidden=!o;cfab.setAttribute("aria-expanded",String(o));cfab.textContent=o?"✕ Close":"✦ Ask AI";if(o){if(!cbody.children.length)add("Hi! I’m Dibyesh’s AI assistant. Ask me about his skills, services or projects.","bot");cin.focus()}}
+function openChat(o){chatbox.hidden=!o;cfab.setAttribute("aria-expanded",String(o));cfab.textContent=o?"✕ Close":"✦ Ask "+BOT;if(o){if(!cbody.children.length)add("Hi! I’m "+BOT+", the assistant for this portfolio. Ask me about Dibyesh’s skills, services or projects.","bot");cin.focus()}}
 cfab.addEventListener("click",()=>openChat(chatbox.hidden));
 document.getElementById("cclose").addEventListener("click",()=>openChat(false));
+const WHO="Dibyesh is a MERN stack developer behind DS Web Studio. He builds clean, modern and responsive web applications, from the React interface to the Node.js and MongoDB backend, for businesses that want a professional online presence. His work covers business websites, portfolio sites, e-commerce stores and landing pages. You can see his projects in the Portfolio section, or reach him through the contact form, WhatsApp or LinkedIn.";
+const FAQ=[
+ [/who\s*(is|'s|’s)\s*(dibyesh|he|him|ds)|dibyesh\s*(kumar\s*)?(kaun|kon|who)|about\s+(dibyesh|him)|tell\s+me\s+about\s+(dibyesh|him)|introduce\s+(dibyesh|him)|dibyesh\s+ke\s+(baare|bare)|dibyesh\s+ka\s+parichay/i,WHO],
+ [/who\s+are\s+you|about\s+(yourself|you\b)|introduce\s+yourself|aap\s+kaun|tum\s+kaun/i,"I’m "+BOT+", the assistant on this portfolio. About Dibyesh: "+WHO],
+ [/\b(hi|hello|hey|namaste)\b/i,"Hi! Ask me about Dibyesh’s skills, services, projects or how to contact him."],
+ [/price|cost|rate|charge|quote|budget|fee|kitna|paisa|paise/i,"I don’t have exact prices here. Please share your project details through the contact form or the WhatsApp button and Dibyesh will send you a quote."],
+ [/stack|skill|tech|mern|react|node|mongo|express|language|jaanta|aata/i,"Dibyesh works with the MERN stack: MongoDB, Express.js, React.js and Node.js. He also uses HTML5, CSS3, JavaScript, Git and GitHub."],
+ [/contact|hire|reach|whatsapp|email|phone|number|call|sampark|baat/i,"You can use the contact form on this page or the WhatsApp button. He is also on LinkedIn, GitHub and Instagram (links are at the top and in the contact section)."],
+ [/project|portfolio|work|sample|kaam/i,"Projects shown on this site: a restaurant website, a real estate portal, a fitness and gym website, a coaching institute website and an e-commerce store. Scroll to the Portfolio section to see them."],
+ [/service|build|offer|make|website|app|banate|banana/i,"Dibyesh builds business websites, portfolio sites, e-commerce stores and landing pages. All of them are responsive and work well on phones."]
+];
+const faq=q=>{for(const[re,a]of FAQ)if(re.test(q))return a;return "I’m not sure about that one. Please use the contact form or the WhatsApp button and Dibyesh will reply."};
 async function ask(q){
  add(q,"me");hist.push({role:"user",content:q});cchips.hidden=true;
  const t=add("","bot typing");t.innerHTML="<i></i><i></i><i></i>";
- if(!API_URL){t.className="msg bot";t.textContent="The chat is not connected yet. Please use the contact form or WhatsApp.";hist.pop();return}
+ const local=()=>{const a=faq(q);t.className="msg bot";t.textContent=a;hist.push({role:"assistant",content:a});cbody.scrollTop=cbody.scrollHeight};
+ if(!API_URL){setTimeout(local,600);return}
  csend.disabled=true;
  try{const r=await fetch(API_URL+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-10)})});
   const d=await r.json();if(!r.ok)throw new Error(d.error||"Failed");
   t.className="msg bot";t.textContent=d.reply;hist.push({role:"assistant",content:d.reply})}
- catch(err){t.className="msg bot";t.textContent="Sorry, I can’t answer right now. Please try the contact form or WhatsApp.";hist.pop()}
+ catch(err){local()}
  csend.disabled=false;cbody.scrollTop=cbody.scrollHeight}
 document.getElementById("chatform").addEventListener("submit",e=>{e.preventDefault();const q=cin.value.trim();if(!q||csend.disabled)return;cin.value="";ask(q)});
 cchips.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{openChat(true);ask(b.textContent)}));
